@@ -1,0 +1,788 @@
+/* ==========================================================================
+   T-ROC @ CES 2027 — landing page
+   Design system fused from two verified sources:
+     · T-ROC   https://trocglobal.com/  (tokens + real webfonts)
+     · CES     https://www.ces.tech/app/assets/ces-*.css  (ramps, themes, motion)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. FONTS — T-ROC's actual display face.
+   trocglobal.com self-hosts Neue Haas Grotesk Text Pro and serves it with
+   Access-Control-Allow-Origin: *. Copies live in assets/fonts/ so the page is
+   self-contained; T-ROC's own URL is kept as a second src.
+   Only 400 / 500 / 700 exist — there is NO Light file, so a `font-weight:300`
+   anywhere on the real site is synthesised back to 400.
+   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: 'Neue Haas Grotesk Text Pro';
+  font-style: normal; font-weight: 400; font-display: swap;
+  src: url('assets/fonts/Neue-Haas-Grotesk-Text-Pro-2.woff2') format('woff2'),
+       url('https://trocglobal.com/wp-content/uploads/2025/01/Neue-Haas-Grotesk-Text-Pro-2.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Neue Haas Grotesk Text Pro';
+  font-style: normal; font-weight: 500; font-display: swap;
+  src: url('assets/fonts/Neue-Haas-Grotesk-Text-Pro-Medium.woff2') format('woff2'),
+       url('https://trocglobal.com/wp-content/uploads/2025/01/Neue-Haas-Grotesk-Text-Pro-Medium.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Neue Haas Grotesk Text Pro';
+  font-style: normal; font-weight: 700; font-display: swap;
+  src: url('assets/fonts/Neue-Haas-Grotesk-Text-Pro-Bold.woff2') format('woff2'),
+       url('https://trocglobal.com/wp-content/uploads/2025/01/Neue-Haas-Grotesk-Text-Pro-Bold.woff2') format('woff2');
+}
+
+:root {
+  /* --- T-ROC ground --- */
+  --bg-dark:        #0a0e17;
+  --bg-blue:        #0d1929;
+  --bg-blue-deep:   #071018;
+
+  /* --- T-ROC action colours --- */
+  --accent:         #f97316;
+  --accent-hover:   #ea580c;
+  --btn-primary:    #2563eb;
+  --btn-primary-hover: #1d4ed8;
+  --magenta:        #db0082;
+
+  /* --- CES ramps, verbatim from their design tokens.
+         Four hue families; the page walks down them as you scroll, which is
+         what makes the CES site feel like it is moving. --- */
+  --blue-100:#eceffe; --blue-200:#d4d9f3; --blue-300:#bbc2e5; --blue-400:#9da7da;
+  --blue-500:#7e8ac9; --blue-700:#4b54a5; --blue-800:#363e88; --blue-900:#292f6f;
+  --blue-1000:#1e2254; --blue-1100:#131637; --blue-accent-dark:#7b98ff;
+
+  --cyan-100:#def3f5; --cyan-200:#b6e7eb; --cyan-300:#83d4da; --cyan-400:#46bdc4;
+  --cyan-500:#00a3a5; --cyan-800:#075155; --cyan-900:#003d3b;
+  --cyan-1000:#012d2e; --cyan-1100:#021f1f; --cyan-accent-dark:#78e1e0;
+
+  --lime-100:#e9f5d0; --lime-200:#d0e5a2; --lime-300:#b7d176; --lime-400:#95ba51;
+  --lime-500:#71a036; --lime-800:#285324; --lime-900:#183f1c;
+  --lime-1000:#0c2e16; --lime-1100:#06210d; --lime-accent-dark:#adde69;
+
+  --magenta-100:#ffeaf1; --magenta-200:#ffccdc; --magenta-300:#ffa2c4;
+  --magenta-400:#f4509b; --magenta-500:#af0167; --magenta-900:#3f1824;
+  --magenta-1000:#391620; --magenta-1100:#2b0015; --magenta-accent-dark:#dc0081;
+
+  /* --- type ---
+     display → T-ROC's Neue Haas (real webfont, 400/500/700)
+     ui      → IBM Plex Sans, what T-ROC uses for h3 and buttons
+     body    → Roboto, T-ROC's body face
+     mono    → ports CES's --f-ui-1: a semi-mono, uppercase, slashed zero.
+               CES's own CTAMonumentGroteskSemi-Mono is licensed to CTA, so
+               IBM Plex Mono stands in — same job, same rhythm, free. */
+  --font-display: 'Neue Haas Grotesk Text Pro', 'IBM Plex Sans', system-ui, sans-serif;
+  --font-ui:      'IBM Plex Sans', system-ui, sans-serif;
+  --font-body:    'Roboto', system-ui, sans-serif;
+  --font-mono:    'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* modular scale */
+  --fs-display: clamp(2.75rem, 6.2vw, 5.75rem);
+  --fs-h2:      clamp(1.75rem, 3.1vw, 2.75rem);
+  --fs-h3:      1.3125rem;
+  --fs-lede:    clamp(1.0625rem, 1.3vw, 1.1875rem);
+  --fs-body:    1.0625rem;
+  --fs-label:   .78125rem;       /* CES --f-ui-1 is .875rem; one step down for caps */
+
+  --body-line-height: 1.6;       /* T-ROC --body-line-height */
+  --radius:     8px;
+  --radius-lg:  12px;
+  --radius-cta: 20px;            /* T-ROC --radius-cta */
+  --container:  min(1200px, 100% - 3rem);
+
+  /* --- motion (CES easing curves, verbatim) --- */
+  --ease-up:   cubic-bezier(0, 0, .3, 1);
+  --ease-tick: cubic-bezier(.42, 0, 0, 1);
+  --ease-fade: cubic-bezier(.2, 0, .38, .9);
+
+  /* theme defaults — T-ROC navy, before any .theme-* class overrides them */
+  --t-bg:     var(--bg-dark);
+  --t-layer:  rgba(30,34,84,.4);
+  --t-line:   rgba(212,217,243,.14);
+  --t-line-2: rgba(212,217,243,.3);
+  --t-text-2: rgba(255,255,255,.80);
+  --t-text-3: var(--blue-400);
+  --t-link:   var(--blue-accent-dark);
+  --t-link-hover: #a8bcff;
+}
+
+/* --------------------------------------------------------------------------
+   2. THEMES — ported from CES's .theme-{hue}-dark token blocks.
+   CES puts the section background at the -1000 step and the card layer at
+   -1100. Inverted here: our page is darker overall, so background takes the
+   deepest step (-1100) and cards sit one step up, which keeps cards readable
+   as raised surfaces instead of holes.
+   -------------------------------------------------------------------------- */
+.theme-blue {
+  --t-bg: var(--blue-1100); --t-layer: rgba(30,34,84,.55);
+  --t-line: rgba(212,217,243,.14); --t-line-2: rgba(212,217,243,.3);
+  --t-text-2: var(--blue-200); --t-text-3: var(--blue-400);
+  --t-link: var(--blue-accent-dark); --t-link-hover: #a8bcff;
+}
+.theme-cyan {
+  --t-bg: var(--cyan-1100); --t-layer: rgba(1,45,46,.7);
+  --t-line: rgba(182,231,235,.14); --t-line-2: rgba(182,231,235,.3);
+  --t-text-2: var(--cyan-200); --t-text-3: var(--cyan-400);
+  --t-link: var(--cyan-accent-dark); --t-link-hover: #b6e7eb;
+}
+.theme-lime {
+  --t-bg: var(--lime-1100); --t-layer: rgba(12,46,22,.7);
+  --t-line: rgba(208,229,162,.14); --t-line-2: rgba(208,229,162,.3);
+  --t-text-2: var(--lime-200); --t-text-3: var(--lime-400);
+  --t-link: var(--lime-accent-dark); --t-link-hover: #d0e5a2;
+}
+.theme-magenta {
+  --t-bg: var(--magenta-1100); --t-layer: rgba(57,22,32,.75);
+  --t-line: rgba(255,204,220,.14); --t-line-2: rgba(255,204,220,.3);
+  --t-text-2: var(--magenta-200); --t-text-3: var(--magenta-400);
+  /* magenta-accent-dark (#dc0081) is only 3.8:1 on this ground — use the 300 step */
+  --t-link: var(--magenta-300); --t-link-hover: var(--magenta-200);
+}
+
+/* ---------- reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg-dark);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--body-line-height);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+img, svg { max-width: 100%; display: block; }
+
+/* T-ROC's real heading system, read off trocglobal.com:
+     h1               Neue Haas, 300→400, UPPERCASE
+     section headers  Neue Haas, 700, UPPERCASE, +0.03em, line-height 1
+     h3               IBM Plex Sans
+   The light/bold pairing is the brand's own contrast, not an invention. */
+h1, h2 {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  margin: 0;
+  text-wrap: balance;
+}
+h1 { font-weight: 400; letter-spacing: -.005em; line-height: 1.0; }
+h2 { font-weight: 700; letter-spacing: .03em;   line-height: 1.0; }
+h3, h4 {
+  font-family: var(--font-ui); font-weight: 600; margin: 0;
+  letter-spacing: -.005em; line-height: 1.3; text-wrap: balance;
+}
+h3 { font-size: var(--fs-h3); }
+p { margin: 0; text-wrap: pretty; }
+
+a { color: var(--t-link); text-decoration: none; transition: color .2s ease; }
+a:hover { color: var(--t-link-hover); }
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.container { width: var(--container); margin-inline: auto; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* CES --f-ui-1: semi-mono, uppercase, +.05em, slashed zero. The single most
+   recognisable piece of CES's interface type. */
+.eyebrow, .stat__label, .tag, .show-chip, .cd-strip__label, .cd-unit, .booknow__meta {
+  font-family: var(--font-mono);
+  font-variant-numeric: slashed-zero;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+/* ---------- motion primitives (copied from CES) ---------- */
+@keyframes slide-up { 0% { transform: translateY(50px); } to { transform: translateY(0); } }
+@keyframes ces-fade { 0% { opacity: 0; } to { opacity: 1; } }
+
+.animate-up { animation: slide-up 1s var(--ease-up) both; }
+.animate-fade { animation: ces-fade .9s var(--ease-fade) both; }
+.d1 { animation-delay: .10s; } .d2 { animation-delay: .20s; }
+.d3 { animation-delay: .30s; } .d4 { animation-delay: .40s; }
+.d5 { animation-delay: .55s; }
+
+/* scroll reveal — gated on html.js so the page is legible if JS fails */
+.js .reveal { opacity: 0; transform: translateY(28px); }
+.js .reveal.is-visible {
+  opacity: 1; transform: none;
+  transition: opacity .55s ease-out, transform .7s var(--ease-up);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: .001ms !important;
+  }
+  .js .reveal { opacity: 1; transform: none; }
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .625rem;
+  min-height: 56px; padding: 0 2rem;
+  border: 2px solid transparent; border-radius: var(--radius-cta);
+  font-family: var(--font-ui); font-size: 1.0625rem; font-weight: 600;
+  letter-spacing: .01em; cursor: pointer; text-decoration: none;
+  transition: background .2s ease, transform .15s ease, border-color .2s ease, color .2s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn svg { flex-shrink: 0; }
+
+/* near-black on orange = 6.9:1. T-ROC ships white here, which fails WCAG. */
+.btn-accent { background: var(--accent); color: var(--bg-dark); }
+.btn-accent:hover { background: var(--accent-hover); color: var(--bg-dark); }
+.btn-primary { background: var(--btn-primary); color: #fff; }
+.btn-primary:hover { background: var(--btn-primary-hover); color: #fff; }
+.btn-ghost { background: transparent; color: #fff; border-color: var(--t-line-2); }
+.btn-ghost:hover { border-color: var(--t-link); color: #fff; }
+.btn-sm { min-height: 46px; padding: 0 1.375rem; font-size: .9375rem; }
+
+/* ---------- header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 60;
+  background: rgba(10,14,23,.86);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(212,217,243,.1);
+}
+.site-header .container {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 1rem;
+  min-height: 78px; padding-block: .75rem;
+}
+.logo svg, .logo img { height: 30px; width: auto; }
+.spacer { flex-grow: 1; }
+
+/* in-page nav — a long page needs a way back to the two sections people skim for */
+.site-nav { display: flex; gap: 1.5rem; }
+.site-nav a {
+  font-family: var(--font-ui); font-size: .9375rem; font-weight: 500;
+  color: var(--blue-200); white-space: nowrap;
+}
+.site-nav a:hover { color: #fff; }
+
+.show-chip {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .4375rem 1rem;
+  border: 1px solid rgba(212,217,243,.24); border-radius: 999px;
+  font-size: .75rem; font-weight: 500;
+  color: var(--blue-200); white-space: nowrap;
+}
+.pulse-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent); flex-shrink: 0;
+  box-shadow: 0 0 0 0 rgba(249,115,22,.7);
+  animation: pulse 2.4s infinite;
+}
+@keyframes pulse {
+  70%  { box-shadow: 0 0 0 9px rgba(249,115,22,0); }
+  100% { box-shadow: 0 0 0 0 rgba(249,115,22,0); }
+}
+
+/* scroll progress — a thin CES-blue line under the sticky header */
+.progress {
+  position: absolute; left: 0; bottom: -1px; height: 2px; width: 0;
+  background: linear-gradient(90deg, var(--accent), var(--magenta), var(--blue-accent-dark));
+  transition: width .1s linear;
+}
+
+/* ---------- hero ---------- */
+.hero { position: relative; overflow: hidden; }
+.hero__bg { position: absolute; inset: 0; z-index: 0; }
+
+/* key visual: real CES floor photography, darkened so type stays legible */
+.hero__photo {
+  position: absolute; inset: 0;
+  background-image: url('assets/ces-hero.jpg');
+  /* crop already framed in crop-hero.ps1 — no further offset needed */
+  background-size: cover; background-position: 50% 50%;
+  opacity: .72;
+  transform: scale(1.04);
+  animation: slow-zoom 26s ease-in-out infinite alternate;
+}
+@keyframes slow-zoom {
+  0%   { transform: scale(1.04) translate3d(0,0,0); }
+  100% { transform: scale(1.13) translate3d(0,-1.2%,0); }
+}
+@media (max-width: 640px) {
+  .hero__photo { background-image: url('assets/ces-hero-mobile.jpg'); background-position: 50% 55%; }
+}
+
+/* CES-style ambient aurora */
+.hero__aurora {
+  position: absolute; inset: -20%;
+  background:
+    radial-gradient(42% 46% at 18% 12%, rgba(41,47,111,.95) 0%, rgba(10,14,23,0) 64%),
+    radial-gradient(38% 42% at 82% 28%, rgba(75,84,165,.72) 0%, rgba(10,14,23,0) 62%),
+    radial-gradient(30% 34% at 58% 78%, rgba(219,0,130,.30) 0%, rgba(10,14,23,0) 66%);
+  animation: drift 22s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  0%   { transform: translate3d(0,0,0) scale(1); }
+  100% { transform: translate3d(-3%,2%,0) scale(1.1); }
+}
+/* tech-show floor grid, receding */
+.hero__grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(212,217,243,.085) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212,217,243,.085) 1px, transparent 1px);
+  background-size: 68px 68px;
+  mask-image: radial-gradient(78% 68% at 50% 36%, #000 0%, transparent 78%);
+  -webkit-mask-image: radial-gradient(78% 68% at 50% 36%, #000 0%, transparent 78%);
+  animation: grid-pan 30s linear infinite;
+}
+@keyframes grid-pan { to { background-position: 68px 68px; } }
+/* Two scrims: one horizontal so the headline always sits on near-solid
+   ground, one vertical that hands off to the first themed section. */
+.hero__veil {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(10,14,23,.94) 0%, rgba(10,14,23,.80) 42%, rgba(10,14,23,.34) 72%, rgba(10,14,23,.5) 100%),
+    linear-gradient(180deg, rgba(10,14,23,.55) 0%, rgba(10,14,23,.30) 45%, var(--blue-1100) 100%);
+}
+@media (max-width: 900px) {
+  .hero__veil { background: linear-gradient(180deg, rgba(10,14,23,.74) 0%, rgba(10,14,23,.62) 46%, var(--blue-1100) 100%); }
+}
+
+.hero__inner {
+  position: relative; z-index: 2;
+  padding-block: clamp(4rem, 7vw, 7rem);
+  display: flex; flex-wrap: wrap; gap: 3.5rem; align-items: center;
+}
+.hero__copy { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 1.5rem; }
+
+.eyebrow { font-size: var(--fs-label); font-weight: 500; color: var(--accent); }
+.hero h1 {
+  font-size: var(--fs-display);
+  max-width: 18ch;        /* 2-3 words a line at the top end, like CES's own hero */
+}
+.hero h1 em { font-style: normal; color: var(--accent); }
+/* measure capped in ch — 60-66 characters is the comfortable reading band */
+.lede { font-size: var(--fs-lede); line-height: 1.62; color: rgba(255,255,255,.84); max-width: 62ch; }
+.hero__cta { display: flex; flex-wrap: wrap; gap: .875rem; }
+.hero__note {
+  display: flex; align-items: center; gap: .75rem;
+  font-size: .9375rem; color: var(--blue-300);
+}
+
+/* ---------- countdown: one compact strip ----------
+   This was a 380px card filling the hero's right column. The scheduler owns
+   that space now, so the countdown is a single inline row under the lede. */
+.cd-strip {
+  align-self: flex-start;
+  display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: .875rem;
+  padding: .625rem 1.125rem;
+  background: rgba(13,25,41,.6);
+  border: 1px solid rgba(212,217,243,.2);
+  border-radius: 999px;
+}
+.cd-strip__label {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-family: var(--font-mono); font-size: .6875rem; font-weight: 500;
+  letter-spacing: .05em; text-transform: uppercase; color: var(--blue-300);
+}
+.cd-unit {
+  font-family: var(--font-mono); font-size: .75rem; color: var(--blue-400);
+}
+/* CES --f-numeral: display face, heavy NEGATIVE tracking, tabular + slashed
+   zero. That tight numeral is a CES signature — kept at strip scale. */
+.cd-num {
+  display: inline-block;
+  font-family: var(--font-display); font-weight: 500; font-size: 1.25rem;
+  line-height: 1; letter-spacing: -.04em; color: #fff;
+  font-variant-numeric: tabular-nums slashed-zero;
+  overflow: hidden; height: 1.25rem; vertical-align: -.15em;
+  margin-right: .0625rem;
+}
+.cd-unit--sec .cd-num { color: var(--accent); }
+.cd-num span { display: block; }
+/* CES number-ticker: digit rolls up on change.
+   translateY only — animating opacity here left the seconds digit
+   semi-transparent for ~40% of every second. */
+.cd-num.is-rolling span { animation: roll .28s var(--ease-tick); }
+@keyframes roll {
+  0%   { transform: translateY(100%); }
+  100% { transform: translateY(0); }
+}
+
+/* ---------- hero: ticks + the scheduler column ---------- */
+.hero__ticks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .625rem; }
+.hero__ticks li {
+  position: relative; padding-left: 1.75rem;
+  font-size: .9375rem; line-height: 1.5; color: var(--blue-200);
+}
+.hero__ticks li::before {
+  content: ''; position: absolute; left: 0; top: .34em;
+  width: 16px; height: 9px;
+  border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent);
+  transform: rotate(-45deg);
+}
+.hero__book { flex: 1 1 430px; min-width: 320px; }
+/* Both scheduler anchors clear the sticky header. */
+#book, #ready { scroll-margin-top: 90px; }
+.booknow__head {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: .5rem; padding-bottom: .875rem;
+}
+.booknow__meta {
+  font-family: var(--font-mono); font-size: .6875rem; font-weight: 500;
+  letter-spacing: .05em; text-transform: uppercase; color: var(--blue-300);
+}
+
+/* ---------- Retail360 panel (replaced the [XX]% meters) ---------- */
+.panel__stat {
+  font-family: var(--font-display); font-weight: 400; font-size: 3.25rem;
+  line-height: 1; letter-spacing: -.05em; color: var(--accent);
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+.panel__lead { font-size: .9375rem; line-height: 1.55; }
+
+/* --------------------------------------------------------------------------
+   3. SECTIONS + the scroll colour walk.
+   Each themed block paints its own ground AND fades into its neighbours, so
+   the hue change reads as a transition rather than a seam. --t-from/--t-to
+   are set per section further down.
+   -------------------------------------------------------------------------- */
+.section { padding-block: clamp(3.5rem, 5.5vw, 5.5rem); }
+.themed {
+  background: linear-gradient(180deg,
+    var(--t-from, var(--t-bg)) 0%,
+    var(--t-bg) 11%,
+    var(--t-bg) 89%,
+    var(--t-to, var(--t-bg)) 100%);
+}
+.section__head { max-width: 58ch; display: flex; flex-direction: column; gap: 1rem; margin-bottom: clamp(2.25rem, 4vw, 3.25rem); }
+.section__head h2 { font-size: var(--fs-h2); }
+.section__head p { font-size: var(--fs-lede); line-height: 1.6; color: var(--t-text-2); max-width: 56ch; }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.5rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1.5rem; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1.75rem; }
+
+/* The colour walk, in page order: navy → blue → cyan → lime → magenta → deep.
+   --t-from is the PREVIOUS block's ground and --t-to the NEXT one's, so every
+   hue change happens inside a section rather than on the join between two. */
+/* the hero's veil already lands on blue-1100, so stats starts there too */
+#stats    { --t-from: var(--blue-1100);    --t-to: var(--blue-1100); }
+#why      { --t-from: var(--blue-1100);    --t-to: var(--cyan-1100); }
+#showing  { --t-from: var(--cyan-1100);    --t-to: var(--cyan-1100); }
+#gallery  { --t-from: var(--lime-1100);    --t-to: var(--lime-1100); }
+#people   { --t-from: var(--lime-1100);    --t-to: var(--lime-1100); }
+#how      { --t-from: var(--magenta-1100); --t-to: var(--magenta-1100); }
+#book     { --t-from: var(--magenta-1100); --t-to: var(--bg-blue-deep); }
+
+/* ---------- stats (T-ROC count-up) ---------- */
+.stats { position: relative; overflow: hidden; }
+/* crowd photo at low opacity — texture behind the numbers, never competing */
+.stats__photo {
+  position: absolute; inset: 0;
+  background-image: url('assets/ces-crowd.jpg');
+  background-size: cover; background-position: 50% 45%;
+  opacity: .22;
+}
+.stats__scrim {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(19,22,55,.9) 0%, rgba(19,22,55,.72) 50%, rgba(19,22,55,.94) 100%);
+}
+.stats .container { position: relative; z-index: 2; padding-block: 2.75rem; }
+.stat__num {
+  font-family: var(--font-display); font-weight: 400; font-size: 2.375rem;
+  line-height: 1; letter-spacing: -.05em;
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+.stat__label { font-size: .75rem; font-weight: 500; color: var(--t-text-3); padding-top: .5rem; }
+.is-placeholder { color: #ffd84d; }
+
+/* ---------- cards ---------- */
+.card {
+  background: var(--t-layer);
+  border: 1px solid var(--t-line);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  display: flex; flex-direction: column; gap: 1rem;
+  transition: border-color .2s ease, transform .3s var(--ease-up), background .2s ease;
+}
+.card:hover { border-color: var(--t-line-2); transform: translateY(-4px); }
+/* Without this "Decision-makers, not SDRs" breaks after the hyphen and the
+   three cards end up with ragged heading blocks. */
+.card h3 { font-size: var(--fs-h3); text-wrap: balance; }
+.card p { color: var(--t-text-2); font-size: var(--fs-body); line-height: var(--body-line-height); max-width: 46ch; }
+.card__icon {
+  width: 52px; height: 52px; border-radius: var(--radius);
+  background: rgba(249,115,22,.14);
+  display: flex; align-items: center; justify-content: center;
+}
+.tag {
+  align-self: flex-start;
+  font-size: .6875rem; font-weight: 500;
+  border: 1px solid var(--t-line-2); border-radius: 999px; padding: .375rem .875rem;
+  color: var(--t-text-2);
+}
+.tag--accent { color: var(--accent); border-color: rgba(249,115,22,.45); }
+
+/* card with a photo header */
+.card--photo { padding: 0; overflow: hidden; }
+.card--photo .card__media {
+  height: 190px; background-size: cover; background-position: 50% 50%;
+  border-bottom: 1px solid var(--t-line);
+  filter: saturate(.85);
+  transition: transform .5s var(--ease-up), filter .3s ease;
+}
+.card--photo:hover .card__media { transform: scale(1.04); filter: saturate(1); }
+.card--photo .card__body { padding: 1.75rem 2rem 2rem; display: flex; flex-direction: column; gap: .875rem; }
+
+/* The icon rides INSIDE the photo, top-left. An earlier version straddled the
+   photo's bottom edge: because the badge is opaque, at narrow widths it read
+   as a bite taken out of the picture rather than as a badge. Absolute
+   positioning also pulls it out of the body's flex flow, so the heading sits
+   flush at the top of the copy. */
+.card--photo { position: relative; }
+/* Scrim so the badge keeps its contrast whatever the photo does up there.
+   Sits above .card__media, below the badge. */
+.card--photo::before {
+  content: ''; position: absolute; inset: 0 0 auto 0; height: 96px; z-index: 1;
+  background: linear-gradient(180deg, rgba(5,8,20,.6), rgba(5,8,20,0));
+  pointer-events: none;
+}
+.card__icon--badge {
+  position: absolute; top: .875rem; left: .875rem; z-index: 2;
+  width: 44px; height: 44px;
+  /* .card__icon's orange is 14% alpha — over a photo it would vanish, so the
+     tint is layered over an opaque-enough ground instead of used alone. */
+  background: linear-gradient(rgba(249,115,22,.2), rgba(249,115,22,.2)), rgba(8,11,26,.78);
+  border: 1px solid rgba(255,255,255,.22);
+  box-shadow: 0 6px 18px rgba(0,0,0,.45);
+}
+
+/* .card sets flex-direction:column — must be reset or this wraps as a column */
+.feature { display: flex; flex-direction: row; flex-wrap: wrap; gap: 2rem; align-items: center; padding: 2.5rem; }
+.feature__copy { flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: .875rem; }
+/* the feature card is the one H3 that carries section weight — one step up */
+.feature h3 { font-size: clamp(1.5rem, 2.2vw, 1.875rem); }
+.feature p { max-width: 54ch; }
+.feature__panel {
+  flex: 1 1 280px; min-width: 240px;
+  background: var(--t-bg);       /* theme-driven: a tint darker than the card it sits in */
+  border: 1px solid var(--t-line);
+  border-radius: var(--radius); padding: 1.5rem;
+  display: flex; flex-direction: column; gap: .875rem;
+}
+/* .card p is 0,2,0 — same specificity trap as .person__role */
+.card p.panel__note { font-size: .6875rem; line-height: 1.5; color: var(--t-text-3); }
+.card__cta { align-self: flex-start; margin-top: auto; }
+.gallery__note {
+  margin-top: 1.5rem; font-size: .8125rem; color: var(--t-text-3); max-width: 70ch;
+}
+
+/* ---------- full-bleed photo band ---------- */
+.band {
+  position: relative; overflow: hidden;
+  min-height: 360px;
+  display: flex; align-items: center;
+}
+.band__photo {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: 50% 50%;
+  opacity: .55;
+}
+.band__scrim { position: absolute; inset: 0; }
+/* each band scrims in its own theme hue, so the photo joins the colour walk */
+.band--cyan .band__scrim {
+  background:
+    linear-gradient(90deg, rgba(2,31,31,.96) 0%, rgba(2,31,31,.78) 48%, rgba(2,31,31,.3) 100%),
+    linear-gradient(180deg, var(--cyan-1100) 0%, rgba(2,31,31,0) 16%, rgba(2,31,31,0) 84%, var(--lime-1100) 100%);
+}
+.band--lime .band__scrim {
+  background:
+    linear-gradient(270deg, rgba(6,33,13,.96) 0%, rgba(6,33,13,.78) 48%, rgba(6,33,13,.3) 100%),
+    linear-gradient(180deg, var(--lime-1100) 0%, rgba(6,33,13,0) 16%, rgba(6,33,13,0) 84%, var(--magenta-1100) 100%);
+}
+.band .container { position: relative; z-index: 2; padding-block: 3.5rem; }
+.band__copy { max-width: 42ch; display: flex; flex-direction: column; gap: 1rem; }
+.band--lime .band__copy { margin-left: auto; }
+.band h2 { font-size: clamp(1.5rem, 2.6vw, 2.25rem); }
+.band p { color: var(--t-text-2); }
+
+/* ---------- photo gallery strip ---------- */
+.gallery {
+  display: grid; gap: 1rem;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  grid-auto-rows: 210px;
+}
+/* <figure> carries a UA margin of 1em 40px — without this reset the tiles
+   never fill their grid cells. */
+.shot {
+  position: relative; overflow: hidden; margin: 0;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--t-line);
+  background: var(--t-layer);
+}
+.shot--wide { grid-column: span 2; }
+.shot::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(2,31,31,0) 45%, rgba(2,31,31,.88) 100%);
+}
+.shot figcaption {
+  position: absolute; left: 1rem; right: 1rem; bottom: .875rem; z-index: 2;
+  font-family: var(--font-mono); font-size: .6875rem; font-weight: 500;
+  letter-spacing: .05em; text-transform: uppercase; color: #fff;
+}
+.shot__img {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: 50% 50%;
+  transition: transform .6s var(--ease-up);
+}
+.shot:hover .shot__img { transform: scale(1.06); }
+
+/* ---------- people ---------- */
+.person__avatar {
+  width: 72px; height: 72px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; letter-spacing: .02em;
+  background: linear-gradient(145deg, var(--magenta), var(--blue-700));
+}
+.person__avatar--empty { background: rgba(12,46,22,.8); border: 1px dashed var(--t-line-2); }
+/* .card p is 0,2,0 — the role needs to outrank it or it loses the accent colour */
+.card p.person__role { font-family: var(--font-ui); font-size: .9375rem; font-weight: 500; color: var(--accent); }
+.card p.person__role--empty { color: var(--t-text-3); }
+
+/* ---------- steps ---------- */
+.step { display: flex; flex-direction: column; gap: .875rem; }
+.step p { color: var(--t-text-2); max-width: 38ch; }
+.step__num {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--accent); color: var(--bg-dark);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-weight: 600; font-size: .9375rem;
+  font-variant-numeric: slashed-zero;
+}
+
+/* ---------- booking ---------- */
+.booking {
+  position: relative; overflow: hidden;
+  background: linear-gradient(155deg, var(--magenta-1000) 0%, var(--blue-1100) 60%, var(--bg-dark) 100%);
+  border: 1px solid rgba(255,204,220,.26);
+  border-radius: var(--radius-lg);
+  padding: clamp(2rem, 4vw, 4rem);
+}
+.booking__photo {
+  position: absolute; inset: 0;
+  background-image: url('assets/ces-booking.jpg');
+  background-size: cover; background-position: 50% 35%;
+  opacity: .55;
+}
+/* Scrim is the contrast guarantee for the copy and the ticklist, so it stays
+   heavy under the left column and lifts toward the embed, where the dashed
+   slot supplies its own background. */
+.booking__scrim {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(100deg, rgba(43,0,21,.94) 0%, rgba(43,0,21,.86) 44%, rgba(19,22,55,.70) 100%),
+    linear-gradient(180deg, rgba(10,14,23,.45) 0%, rgba(10,14,23,.25) 40%, rgba(10,14,23,.6) 100%);
+}
+.booking > .booking__inner { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 3rem; width: 100%; }
+.booking__copy { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 1.375rem; }
+.booking__copy h2 { font-size: clamp(2rem, 3.6vw, 3rem); }
+.ticklist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .875rem; }
+.ticklist li { display: flex; gap: .75rem; align-items: flex-start; color: var(--t-text-2); }
+.ticklist svg { flex-shrink: 0; margin-top: 2px; }
+.booking__embed { flex: 1 1 420px; min-width: 300px; }
+/* The HubSpot iframe paints its own white surface and we can't restyle it
+   (cross-origin). So the card is white too, and the dark page frames it. */
+.embed-card {
+  background: #fff;
+  border: 1px solid rgba(255,255,255,.5);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 30px 70px rgba(0,0,0,.45), 0 0 0 6px rgba(255,255,255,.07);
+  padding: .5rem;
+  overflow: hidden;
+}
+/* Reserve the height before the iframe reports its own, or the footer
+   jumps up the page while the scheduler is still loading. HubSpot's own
+   iframe carries min-height:615px and then grows to fit — stay just under
+   it so a short calendar never leaves white padding below. */
+.meetings-iframe-container { min-height: 615px; }
+.meetings-iframe-container iframe { display: block; width: 100%; border: 0; }
+/* This one lives INSIDE the white card, so it can't use the page's link
+   colour — magenta-300 on white is 1.5:1. */
+.embed-card__fallback { padding: 2rem; text-align: center; color: #33475b; }
+.embed-card__fallback a { color: #a1004c; }
+.embed-card__alt {
+  margin-top: .875rem; font-size: .8125rem; text-align: center; color: var(--t-text-3);
+}
+.embed-card__alt a { color: var(--t-link); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- footer ---------- */
+.site-footer { border-top: 1px solid rgba(212,217,243,.1); background: var(--bg-blue-deep); }
+.site-footer .container { padding-block: 3rem; display: flex; flex-direction: column; gap: 1.75rem; }
+.footer__row { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; }
+.footer__row a:not(.btn) { color: var(--blue-200); font-size: .9375rem; }
+.legal { font-size: .8125rem; line-height: 1.7; color: var(--blue-400); max-width: 58rem; }
+
+/* ---------- mobile sticky CTA ---------- */
+.mobile-cta {
+  display: none;
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
+  padding: .75rem 1rem calc(.75rem + env(safe-area-inset-bottom));
+  background: rgba(10,14,23,.94); backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(212,217,243,.14);
+}
+.mobile-cta .btn { width: 100%; }
+
+/* ---------- responsive ---------- */
+/* logo + chip + nav + CTA stop fitting on one line around here; the chip goes
+   first because the hero eyebrow repeats the same dates two scrolls later. */
+@media (max-width: 1180px) {
+  .show-chip { display: none; }
+}
+@media (max-width: 1000px) {
+  .grid-4 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .gallery { grid-template-columns: repeat(2, minmax(0,1fr)); grid-auto-rows: 190px; }
+  .shot--wide { grid-column: span 2; }
+}
+@media (max-width: 900px) {
+  .grid-3, .grid-2 { grid-template-columns: repeat(1, minmax(0,1fr)); }
+  :root { --container: min(1200px, 100% - 2rem); }
+  .show-chip, .site-nav { display: none; }
+  .feature { padding: 1.75rem; }
+  .card { padding: 1.5rem; }
+  .card--photo { padding: 0; }
+  /* narrow screens: a horizontal scrim leaves no dark ground for the copy,
+     so both bands switch to vertical and the copy goes full width. */
+  .band--cyan .band__scrim, .band--lime .band__scrim {
+    background: linear-gradient(180deg, rgba(5,10,14,.76) 0%, rgba(5,10,14,.88) 55%, rgba(5,10,14,.95) 100%);
+  }
+  .band { min-height: 320px; }
+  .band__copy, .band--lime .band__copy { max-width: none; margin-left: 0; }
+  .band__photo { background-position: 60% 50%; }
+  .booking > .booking__inner { gap: 2.25rem; }
+}
+@media (max-width: 640px) {
+  .mobile-cta { display: block; }
+  body { padding-bottom: 84px; }
+  .site-header .btn { display: none; }
+  .cd-strip { gap: .625rem; padding: .5rem .875rem; }
+  .cd-num { font-size: 1.125rem; height: 1.125rem; }
+  .embed-card { padding: .25rem; }
+  .band { min-height: 280px; }
+  .band .container { padding-block: 2.75rem; }
+  .stats__photo { opacity: .16; }
+  .gallery { grid-template-columns: 1fr; grid-auto-rows: 200px; }
+  .shot--wide { grid-column: span 1; }
+  .card--photo .card__media { height: 160px; }
+  .card--photo .card__body { padding: 1.25rem 1.5rem 1.5rem; }
+}
+
+/* reduced motion: the hero's slow zoom is the one photo animation — stop it */
+@media (prefers-reduced-motion: reduce) {
+  .hero__photo { animation: none; transform: none; }
+}

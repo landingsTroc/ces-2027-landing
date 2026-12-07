@@ -1,0 +1,4 @@
+# Copia de seguridad previa a la reescritura: util en local, no en produccion.
+index.bak.html
+# Variante temporal que usamos para los pantallazos (sin la clase .js).
+_shot.html

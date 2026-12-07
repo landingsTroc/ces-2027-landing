@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meet T-ROC at CES 2027 | January 6–9, Las Vegas</title>
+<meta name="description" content="T-ROC is at CES 2027 in Las Vegas, January 6–9. Book a private meeting with our leadership team and see Retail360, our AI retail execution platform, live.">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Meet T-ROC at CES 2027">
+<meta property="og:description" content="January 6–9, Las Vegas Convention Center. Book a meeting with T-ROC leadership.">
+<!-- Social card built from the same CES photo. Headline is set in Arial, not
+     Neue Haas — swap for a branded export from the design team. -->
+<meta property="og:image" content="assets/og-ces-2027.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Crowd at the CES show floor in Las Vegas. Meet T-ROC at CES 2027, January 6–9.">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- T-ROC's own display face, self-hosted. Preloaded because every headline
+     on the page is set in it. -->
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/Neue-Haas-Grotesk-Text-Pro-2.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/Neue-Haas-Grotesk-Text-Pro-Bold.woff2" crossorigin>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- HubSpot scheduler: two hops (loader, then the iframe host). Warming both
+     cuts the wait before the calendar paints. -->
+<link rel="preconnect" href="https://static.hsappstatic.net" crossorigin>
+<link rel="preconnect" href="https://meetings.hubspot.com" crossorigin>
+<!-- Plex Sans = T-ROC's h3/UI face. Plex Mono stands in for CES's semi-mono
+     label face (CTAMonumentGroteskSemi-Mono is licensed to CTA). -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+<!-- Hero key visual: preloaded per breakpoint so the LCP paint isn't waiting on CSS. -->
+<link rel="preload" as="image" href="assets/ces-hero.jpg" media="(min-width: 641px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/ces-hero-mobile.jpg" media="(max-width: 640px)" fetchpriority="high">
+
+<script>document.documentElement.className += ' js';</script>
+</head>
+<body>
+
+<a href="#book" class="sr-only">Skip to booking</a>
+
+<!-- ======================= HEADER ======================= -->
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="https://trocglobal.com" aria-label="T-ROC Global home">
+      <img src="assets/troc-logo-light.svg" alt="T-ROC" width="198" height="36">
+    </a>
+    <span class="show-chip"><span class="pulse-dot" aria-hidden="true"></span>CES 2027 · JAN 6–9 · LAS VEGAS</span>
+    <span class="spacer"></span>
+    <nav class="site-nav" aria-label="On this page">
+      <a href="#showing">What we're showing</a>
+      <a href="#people">Who you'll meet</a>
+    </nav>
+    <a class="btn btn-accent btn-sm" href="#book">Book a Meeting</a>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+<main>
+
+<!-- ======================= HERO ======================= -->
+<section class="hero">
+  <!-- Key visual = show-floor photography (T-ROC's own CES library) under the
+       CES-style aurora + grid. CES's own header video is their asset — not hotlinked. -->
+  <div class="hero__bg" aria-hidden="true">
+    <div class="hero__photo"></div>
+    <div class="hero__aurora"></div>
+    <div class="hero__grid"></div>
+    <div class="hero__veil"></div>
+  </div>
+
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <p class="eyebrow animate-fade">January 6–9, 2027 · Las Vegas Convention Center</p>
+      <h1 class="animate-up d1">Meet T-ROC at <em>CES&nbsp;2027</em></h1>
+      <p class="lede animate-up d2">Thirty minutes with our leadership team on your categories, your retailers and the gaps costing you sell-through. Pick a time on the right.</p>
+
+      <!-- Compact countdown. The full card version took the whole right column;
+           that space now belongs to the scheduler. -->
+      <div class="cd-strip animate-up d3" role="timer" aria-live="off">
+        <span class="cd-strip__label"><span class="pulse-dot" aria-hidden="true"></span>Countdown</span>
+        <span class="cd-unit"><b class="cd-num" id="cd-d"><span>—</span></b>d</span>
+        <span class="cd-unit"><b class="cd-num" id="cd-h"><span>—</span></b>h</span>
+        <span class="cd-unit"><b class="cd-num" id="cd-m"><span>—</span></b>m</span>
+        <span class="cd-unit cd-unit--sec"><b class="cd-num" id="cd-s"><span>—</span></b>s</span>
+      </div>
+      <p class="sr-only" id="cd-sr"></p>
+
+      <ul class="hero__ticks animate-up d4">
+        <li>30 minutes, private meeting space at the Las Vegas Convention Center</li>
+        <li>You meet people who can commit resources, not an SDR</li>
+        <li>Live Retail360 walkthrough on request</li>
+      </ul>
+      <div class="hero__cta animate-up d4">
+        <a class="btn btn-ghost" href="#showing">See what we're showing</a>
+      </div>
+    </div>
+
+    <!-- Scheduler, above the fold. Every CTA on the page points at #book,
+         which is this section — so nobody has to hunt for the calendar. -->
+    <div class="hero__book animate-up d5" id="book">
+      <div class="booknow__head">
+        <span class="eyebrow">Pick a time</span>
+        <span class="booknow__meta">By appointment · CES 2027</span>
+      </div>
+      <div class="embed-card">
+        <noscript>
+          <p class="embed-card__fallback">The scheduler needs JavaScript.
+            <a href="https://meetings.hubspot.com/santiago230">Open it in a new tab</a>.</p>
+        </noscript>
+        <div class="meetings-iframe-container" data-src="https://meetings.hubspot.com/santiago230?embed=true"></div>
+      </div>
+      <p class="embed-card__alt">Scheduler not loading? <a href="https://meetings.hubspot.com/santiago230" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= STATS · theme blue ======================= -->
+<section class="stats themed theme-blue" id="stats" aria-label="T-ROC at a glance">
+  <div class="stats__photo" aria-hidden="true"></div>
+  <div class="stats__scrim" aria-hidden="true"></div>
+  <div class="container">
+    <div class="grid-4">
+      <!-- Every figure here is quoted from T-ROC's own pages. Sources are in
+           the comments so nobody has to re-verify them:
+             50,000+ / 50 states -> /retail-execution/
+             2000               -> /company/ ("Founded in 2000 by Brett Beveridge")
+             75                 -> / (FAQ, "75 different product segments")
+             30+                -> /retail360-ai-retail-execution-platform/
+           NOT used: the ~9,000 employees figure on /company/, which sits
+           alongside the 50,000+ workforce number without T-ROC reconciling
+           the two. Quoting both side by side would read as a contradiction. -->
+      <div class="stat"><div class="stat__num" data-count="50000" data-suffix="+">50,000+</div><div class="stat__label">Pre-vetted retail workers</div></div>
+      <div class="stat"><div class="stat__num" data-count="50">50</div><div class="stat__label">U.S. states covered</div></div>
+      <div class="stat"><div class="stat__num" data-count="75">75</div><div class="stat__label">Product segments</div></div>
+      <div class="stat"><div class="stat__num">2000</div><div class="stat__label">Founded</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= WHY MEET · theme blue → cyan ======================= -->
+<section class="section themed theme-blue" id="why">
+  <div class="container">
+    <div class="section__head reveal">
+      <p class="eyebrow">Why book a meeting</p>
+      <h2>CES is four days. Make one of them count.</h2>
+      <p class="lede">Most CES conversations end with a business card. Ours end with a scoped plan for your categories, your retailers and the gaps costing you sales today.</p>
+    </div>
+    <div class="grid-3">
+      <article class="card card--photo reveal">
+        <div class="card__media" role="img" aria-label="Attendees on the CES show floor, badges on, mid-conversation." style="background-image:url('assets/ces-floor-talk.jpg')"></div>
+        <div class="card__body">
+          <div class="card__icon card__icon--badge"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h9"/></svg></div>
+          <h3>A plan, not a brochure</h3>
+          <p>Come with a problem — stock gaps, slow resets, a launch that underperformed. Leave with a scoped approach and a number.</p>
+        </div>
+      </article>
+      <article class="card card--photo reveal">
+        <div class="card__media" role="img" aria-label="Senior executives seated in a CES session room, listening." style="background-image:url('assets/ces-room.jpg')"></div>
+        <div class="card__body">
+          <div class="card__icon card__icon--badge"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+          <!-- &#8209; is a non-breaking hyphen: a plain one lets the line break
+               after "Decision-", which is what text-wrap:balance kept choosing. -->
+          <h3>Decision&#8209;makers, not SDRs</h3>
+          <p>You are meeting the people who can commit resources and sign off on scope — in the room, at the show.</p>
+        </div>
+      </article>
+      <article class="card card--photo reveal">
+        <div class="card__media" role="img" aria-label="A product being demonstrated hands-on to a visitor at CES." style="background-image:url('assets/ces-demo-live.jpg')"></div>
+        <div class="card__body">
+          <div class="card__icon card__icon--badge"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 11l2.5-3 2.5 3 2-2.5 3 4.5"/></svg></div>
+          <h3>Retail360, live</h3>
+          <p>A working walkthrough of our AI retail execution platform — not a slide deck of screenshots.</p>
+        </div>
+      </article>
+    </div>
+    <p class="gallery__note">Photography from CES in Las Vegas. People pictured are show attendees, not T-ROC staff or clients.</p>
+  </div>
+</section>
+
+<!-- ======================= WHAT WE'RE SHOWING · theme cyan ======================= -->
+<section class="section themed theme-cyan" id="showing">
+  <div class="container">
+    <div class="section__head reveal">
+      <p class="eyebrow">What we're bringing</p>
+      <h2>Three things worth walking over for</h2>
+      <p class="lede">Capabilities that decide whether technology on a CES stage ever reaches a shelf.</p>
+    </div>
+
+    <article class="card feature reveal" style="margin-bottom:1.5rem">
+      <div class="feature__copy">
+        <span class="tag tag--accent">PLATFORM</span>
+        <h3>Retail360</h3>
+        <p>The AI-powered retail execution platform built for the modern store floor. Real-time visibility into what is actually happening in the aisle — stock, compliance, coverage — instead of a report that arrives too late to act on.</p>
+        <a href="https://trocglobal.com/retail360-ai-retail-execution-platform/">Explore Retail360 →</a>
+      </div>
+      <!-- This panel used to hold three [XX]% meters. Invented percentages on
+           a platform page read as product claims, so they are gone. What is
+           left is sourced: /retail360-ai-retail-execution-platform/ states
+           "integrated data from 30+ major retailers—Walmart, Best Buy, Target,
+           Costco and more". -->
+      <div class="feature__panel">
+        <div class="panel__stat">30+</div>
+        <p class="panel__lead">major retailers with data integrated into Retail360 — Walmart, Best Buy, Target, Costco and more.</p>
+        <p class="panel__note">See it running on live data at the meeting.</p>
+      </div>
+    </article>
+
+    <div class="grid-2">
+      <article class="card reveal">
+        <span class="tag">FIELD TEAMS</span>
+        <h3>People who sell it through</h3>
+        <p>Brand ambassadors, merchandisers and assisted-sales teams who turn a launch into sell-through — deployed at national scale.</p>
+        <a href="https://trocglobal.com/retail-execution/">Retail execution services →</a>
+      </article>
+      <article class="card reveal">
+        <span class="tag">AUTOMATED RETAIL</span>
+        <h3>Shelf space without the store</h3>
+        <p>Kiosks and automated retail that put product where a traditional footprint never reaches — airports, campuses, venues.</p>
+        <a href="https://trocglobal.com/what-is-automated-retail-kiosk/">What is automated retail? →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PHOTO BAND 1 · cyan → lime ======================= -->
+<section class="band band--cyan theme-cyan" aria-label="On the CES show floor">
+  <div class="band__photo" style="background-image:url('assets/ces-band-floor.jpg')" aria-hidden="true"></div>
+  <div class="band__scrim" aria-hidden="true"></div>
+  <div class="container">
+    <div class="band__copy reveal">
+      <p class="eyebrow">Why it matters</p>
+      <h2>Everything on this floor still has to reach a shelf.</h2>
+      <p>CES is where the category gets decided. Retail execution is where it gets sold. We work the second half — and we are in Las Vegas to talk about it with the people building the first.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= GALLERY · theme lime ======================= -->
+<!-- Documentary photography of the show itself. Captions say exactly what each
+     frame is; none of them depict T-ROC work. -->
+<section class="section themed theme-lime" id="gallery">
+  <div class="container">
+    <div class="section__head reveal">
+      <p class="eyebrow">The room we're walking into</p>
+      <h2>What four days at CES actually look like</h2>
+      <p class="lede">The densest week of the retail-technology year, and the one place your category, your retailers and your competitors are all in the same building.</p>
+    </div>
+
+    <div class="gallery">
+      <figure class="shot shot--wide reveal">
+        <div class="shot__img" style="background-image:url('assets/ces-floor.jpg')"></div>
+        <figcaption>Show floor · Las Vegas Convention Center</figcaption>
+      </figure>
+      <figure class="shot reveal">
+        <div class="shot__img" style="background-image:url('assets/ces-demo.jpg')"></div>
+        <figcaption>Hands-on demo, exhibitor stand</figcaption>
+      </figure>
+      <figure class="shot reveal">
+        <div class="shot__img" style="background-image:url('assets/ces-energy.jpg')"></div>
+        <figcaption>Attendees on the floor</figcaption>
+      </figure>
+      <figure class="shot reveal">
+        <div class="shot__img" style="background-image:url('assets/ces-venue.jpg')"></div>
+        <figcaption>Main entrance, opening morning</figcaption>
+      </figure>
+      <figure class="shot reveal">
+        <div class="shot__img" style="background-image:url('assets/ces-attendees.jpg')"></div>
+        <figcaption>Product evaluation up close</figcaption>
+      </figure>
+      <figure class="shot shot--wide reveal">
+        <div class="shot__img" style="background-image:url('assets/ces-stage.jpg')"></div>
+        <figcaption>Conference stage, CES programming</figcaption>
+      </figure>
+    </div>
+
+    <p class="gallery__note reveal">Photography from CES in Las Vegas. T-ROC is an independent exhibitor; no affiliation or endorsement by CTA is implied.</p>
+  </div>
+</section>
+
+<!-- ======================= WHO YOU'LL MEET · theme lime ======================= -->
+<section class="section themed theme-lime" id="people">
+  <div class="container">
+    <div class="section__head reveal">
+      <p class="eyebrow">Who you'll meet</p>
+      <h2>Our leadership team is on the floor</h2>
+      <p class="lede">Meetings are booked directly into executive calendars.</p>
+    </div>
+    <!-- Two placeholder [EXECUTIVE NAME] cards used to sit beside this one.
+         Named, sourced people only — Brett Beveridge is on /company/
+         ("Founded in 2000 by Brett Beveridge"). Add the others here as
+         .card--person when their names and titles are confirmed. -->
+    <div class="grid-2">
+      <article class="card reveal">
+        <div class="person__avatar" aria-hidden="true">BB</div>
+        <h3>Brett Beveridge</h3>
+        <p class="person__role">Founder &amp; Chief Executive Officer</p>
+        <p>Growth strategy, enterprise partnerships and where retail execution is heading next.</p>
+        <a class="btn btn-ghost btn-sm card__cta" href="#ready">Request this meeting</a>
+      </article>
+      <article class="card reveal">
+        <h3>Not sure who you need?</h3>
+        <p>Book any open slot and say what you're trying to fix. We'll bring the person who owns that part of the business — merchandising, field teams, automated retail or the Retail360 platform.</p>
+        <a class="btn btn-ghost btn-sm card__cta" href="#ready">Pick a time</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PHOTO BAND 2 · lime → magenta ======================= -->
+<section class="band band--lime theme-lime" aria-label="CES conference programming">
+  <div class="band__photo" style="background-image:url('assets/ces-band-room.jpg')" aria-hidden="true"></div>
+  <div class="band__scrim" aria-hidden="true"></div>
+  <div class="container">
+    <div class="band__copy reveal">
+      <p class="eyebrow">Thirty minutes</p>
+      <h2>The meeting is the point.</h2>
+      <p>Keynotes fill the room. Deals get made in the small ones. Book a slot and we will hold a private space away from the floor noise.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= HOW IT WORKS · theme magenta ======================= -->
+<section class="section themed theme-magenta" id="how">
+  <div class="container">
+    <div class="section__head reveal">
+      <p class="eyebrow">How it works</p>
+      <h2>Three steps, ninety seconds</h2>
+    </div>
+    <div class="grid-3">
+      <div class="step reveal">
+        <div class="step__num">1</div>
+        <h3>Pick a time</h3>
+        <p>Choose a slot from the live CES calendar at the top of this page. Mornings, before the floor gets loud, are the easiest time to actually talk.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step__num">2</div>
+        <h3>Tell us your priority</h3>
+        <p>One line on your categories and retailers. We prepare before you arrive so the meeting starts at the real question.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step__num">3</div>
+        <h3>Meet us at CES</h3>
+        <!-- Said "booth directions" before. We don't publish a booth number
+             yet, and HubSpot's confirmation only carries what's in the
+             meeting record — so don't promise what the email won't contain. -->
+        <p>HubSpot confirms the slot by email and drops it straight into your calendar. We'll send the exact meeting point once CES publishes the floor plan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= BOOKING · theme magenta → deep ======================= -->
+<!-- Second scheduler. HubSpot's loader initialises every
+     .meetings-iframe-container on the page, so both work independently.
+     The cost is real: each one boots the full scheduler app in its own
+     iframe. That's the deliberate trade for catching people who scrolled
+     past the hero. -->
+<section class="section themed theme-magenta" id="ready">
+  <div class="container">
+    <div class="booking reveal">
+      <div class="booking__photo" aria-hidden="true"></div>
+      <div class="booking__scrim" aria-hidden="true"></div>
+      <div class="booking__inner">
+        <div class="booking__copy">
+          <p class="eyebrow">Book your meeting</p>
+          <h2>Let's put time on the calendar.</h2>
+          <p class="lede">Pick a slot that works for you at CES 2027. You'll get an instant confirmation by email.</p>
+          <ul class="ticklist">
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#adde69" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>30 minutes, private meeting space</span></li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#adde69" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>No pitch deck — we come prepared on your categories</span></li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#adde69" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Live Retail360 walkthrough on request</span></li>
+          </ul>
+        </div>
+
+        <div class="booking__embed">
+          <!-- The iframe paints its own white surface and is cross-origin, so
+               we can't restyle it — .embed-card gives it a matching ground
+               instead of letting it sit as a white rectangle on the photo. -->
+          <div class="embed-card">
+            <noscript>
+              <p class="embed-card__fallback">The scheduler needs JavaScript.
+                <a href="https://meetings.hubspot.com/santiago230">Open it in a new tab</a>.</p>
+            </noscript>
+            <div class="meetings-iframe-container" data-src="https://meetings.hubspot.com/santiago230?embed=true"></div>
+          </div>
+          <p class="embed-card__alt">Scheduler not loading? <a href="https://meetings.hubspot.com/santiago230" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+        </div>
+      </div><!-- /.booking__inner -->
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ======================= FOOTER ======================= -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__row">
+      <a class="logo" href="https://trocglobal.com" aria-label="T-ROC Global home">
+        <img src="assets/troc-logo-light.svg" alt="T-ROC" width="198" height="36">
+      </a>
+      <span class="spacer"></span>
+      <a href="https://trocglobal.com/retail-execution/">Retail Execution</a>
+      <a href="https://trocglobal.com/retail360-ai-retail-execution-platform/">Retail360</a>
+      <a href="https://trocglobal.com/company/">Company</a>
+      <!-- Below-the-fold CTAs point at #ready, the second scheduler, so a
+           click always scrolls DOWN. Only the header CTA goes to #book. -->
+      <a class="btn btn-accent btn-sm" href="#ready">Book a Meeting</a>
+    </div>
+    <p class="legal">CES® is a registered trademark of the Consumer Technology Association (CTA)®. T-ROC is an independent exhibitor and is not affiliated with or endorsed by CTA. Use the official CES 2027 exhibitor badge supplied through the CES exhibitor portal in place of any placeholder mark on this page.</p>
+  </div>
+</footer>
+
+<div class="mobile-cta"><a class="btn btn-accent" href="#ready">Book a Meeting at CES 2027</a></div>
+
+<script src="script.js"></script>
+
+<!-- HubSpot Meetings embed loader. Loaded last so a slow third-party script
+     never delays the hero, the countdown or the reveal observers. -->
+<script src="https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js"></script>
+</body>
+</html>
